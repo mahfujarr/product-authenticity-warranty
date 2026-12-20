@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_34-c7c42fefe3eda8860f390c1aff17f74fb88d3632",
+  "solcVersion": "0.8.34",
+  "solcLongVersion": "0.8.34+commit.80d5c536",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.22.0"
+  },
+  "userSourceNameMap": {
+    "contracts/ProductRegistry.sol": "project/contracts/ProductRegistry.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/ProductRegistry.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract ProductRegistry {\r\n\r\n    struct Product {\r\n        string name;\r\n        string manufacturer;\r\n        bool exists;\r\n    }\r\n\r\n    mapping(string => Product) public products;\r\n\r\n    function registerProduct(\r\n        string memory _id,\r\n        string memory _name,\r\n        string memory _manufacturer\r\n    ) public {\r\n        require(!products[_id].exists, \"Product already registered\");\r\n\r\n        products[_id] = Product(\r\n            _name,\r\n            _manufacturer,\r\n            true\r\n        );\r\n    }\r\n\r\n    function verifyProduct(string memory _id)\r\n        public\r\n        view\r\n        returns (string memory, string memory, bool)\r\n    {\r\n        Product memory product = products[_id];\r\n\r\n        return (\r\n            product.name,\r\n            product.manufacturer,\r\n            product.exists\r\n        );\r\n    }\r\n}\r\n"
+      }
+    }
+  }
+}
